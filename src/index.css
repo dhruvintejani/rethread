@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1c1917;
+  background: #ffffff;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Font utility classes */
+.font-serif {
+  font-family: 'Playfair Display', serif !important;
+}
+
+.font-sans {
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Italic */
+em {
+  font-style: italic;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: #f5f5f4; }
+::-webkit-scrollbar-thumb { background: #a8a29e; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #78716c; }
+
+/* Selection */
+::selection { background: #1c1917; color: #fff; }
+
+/* Image optimization */
+img { display: block; max-width: 100%; }
+
+/* Line clamp */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Number input - hide arrows */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type='number'] { -moz-appearance: textfield; }
+
+/* Backdrop blur */
+.backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+/* Sticky */
+.sticky { position: sticky; }
+
+/* Aspect ratios - ensure these work */
+[style*="aspect-ratio"] { aspect-ratio: attr(style); }
+
+/* Smooth transitions on interactive elements */
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Select styling */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid #1c1917;
+  outline-offset: 2px;
+}
+
+/* Prevent layout shift on images */
+img[loading="lazy"] {
+  min-height: 1px;
+}
+
+/* Animation for the ticker */
+@keyframes slide-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
